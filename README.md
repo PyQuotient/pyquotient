@@ -12,6 +12,18 @@
 <a href="#citation">Citation</a>
 </p>
 
+<p align="center">
+<a href="https://github.com/PyQuotient/pyquotient/actions/workflows/tests.yml"><img src="https://github.com/PyQuotient/pyquotient/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+<a href="https://github.com/PyQuotient/pyquotient/actions/workflows/docs.yml"><img src="https://github.com/PyQuotient/pyquotient/actions/workflows/docs.yml/badge.svg" alt="docs"></a>
+<a href="https://pypi.org/project/pyquotient/"><img src="https://img.shields.io/pypi/v/pyquotient" alt="PyPI"></a>
+<a href="https://github.com/PyQuotient/pyquotient/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/tested%20on-python%203.10%20%7C%203.12%20%7C%203.13-blue" alt="Tested on Python 3.10, 3.12, 3.13"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+<!-- Zenodo DOI badge: once Zenodo has archived the first release, replace ZENODO_ID by the concept record
+     number (zenodo.org/records/<number>) and uncomment.
+<a href="https://doi.org/10.5281/zenodo.ZENODO_ID"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.ZENODO_ID.svg" alt="DOI"></a>
+-->
+</p>
+
 ---
 
 Models release embeddings, scores and predictions without knowing which attribute an
@@ -105,6 +117,16 @@ runs that code side by side and recovers the published numbers to 1e-12
   year      = {2027}
 }
 ```
+
+## Acknowledgments
+
+This work was jointly supported by the French National Research Agency (ANR) through the projects
+"PANDORA" (ANR-24-CE23-0950) and "DECIDON" (ANR-25-CE38-4063). Research was sponsored by the DEVCOM
+Army Research Laboratory and was accomplished under Grant Number W911NF-24-1-0250. The views and
+conclusions contained in this document are those of the authors and should not be interpreted as
+representing the official policies, either expressed or implied, of the DEVCOM Army Research Laboratory
+or the U.S. Government. The U.S. Government is authorized to reproduce and distribute reprints for
+Government purposes notwithstanding any copyright notation herein.
 
 ## License
 

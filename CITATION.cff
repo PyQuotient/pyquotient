@@ -3,6 +3,8 @@ message: "If you use this software, please cite the paper below."
 title: pyquotient
 version: 0.1.0
 license: MIT
+# Software DOI (Zenodo concept DOI, covers every version): uncomment once Zenodo has archived the first release.
+# doi: 10.5281/zenodo.ZENODO_ID
 repository-code: https://github.com/PyQuotient/pyquotient
 authors:
   - family-names: Diop

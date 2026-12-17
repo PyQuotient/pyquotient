@@ -4,7 +4,7 @@
 pip install pyquotient
 ```
 
-Requirements: Python 3.9 or later, NumPy, SciPy, scikit-learn and PyTorch (installed
+Requirements: Python 3.10 or later, NumPy, SciPy, scikit-learn and PyTorch (installed
 automatically). A GPU is used if PyTorch sees one; everything also runs on CPU.
 
 From source, with the tests:
