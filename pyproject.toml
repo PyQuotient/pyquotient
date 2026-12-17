@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyquotient"
-version = "0.1.0"
+version = "0.1.1"
 description = "The methods of the paper Universal Privacy Is All-or-Nothing: exact comparisons of releases, the price of universality, certified hard codes, and the paper's attackers and analyses."
 readme = "README.md"
 requires-python = ">=3.10"

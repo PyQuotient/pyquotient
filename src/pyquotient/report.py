@@ -45,13 +45,13 @@ def render_text(res) -> str:
     for c in [c for c in ("paper", "best") if c in res.configs()]:
         for k, v in res.headline(c, clip=False).items():
             L.append(f"{v['release']} vs {s['embedding']} ({c} attacker, raw): not more on {_pc(v['frac_le_0'])} of targets, "
-                     f"{_pc(v['frac_le_001'])} within 0.01, max excess {_f(v['max_excess'])}, mean leak "
+                     f"{_pc(v['frac_le_001'])} within 0.01, max excess {_f(v['max_excess'])}, mean leak (all targets) "
                      f"{_f(v['mean_leak_plain'])} -> {_f(v['mean_leak'])}, utility kept {_f(v['u_kept'])}")
     curve = {round(r["tau"], 2): r for r in res.price_curve()}
     if 0.7 in curve:
         r = curve[0.7]
         sw = {x["delta"]: x["u_star_over_tau"] for x in res.delta_sweep()}
-        L += ["", f"tau = 0.7: {r['n_feasible']} feasible releases, {r['n_winners']} least-leaking on some target, "
+        L += ["", f"tau = 0.7 (all targets, as in Table 2): {r['n_feasible']} feasible releases, {r['n_winners']} least-leaking on some target, "
                   f"price {_f(r['price'])}; best single release within 0.01 keeps {_f(sw.get(0.01))} of tau"]
     st = res.stability()
     if st:
@@ -115,7 +115,7 @@ def render_html(res) -> str:
             rows.append([v["release"], c, _pc(v["frac_le_0"]), _pc(v["frac_le_001"]), _f(v["max_excess"]),
                          _f(v["mean_leak_plain"]), _f(v["mean_leak"]), _f(v["u_kept"])])
     out.append(_table(["release", "attacker", "targets not more (no tolerance)", "within 0.01", "largest excess",
-                       "mean leakage of the embedding", "mean leakage", "utility kept"], rows))
+                       "mean leakage of the embedding (all targets)", "mean leakage (all targets)", "utility kept"], rows))
     out.append("<p class='muted'>Raw estimates, all targets, as in Table 4. When the posterior and the hard codes are "
                "computed from the embedding, their true leakage cannot exceed the embedding's on any target "
                "(post-processing); an excess then measures the attacker, not the release (Appendix I). 'best' is the "
@@ -129,8 +129,9 @@ def render_html(res) -> str:
     out.append(_table(["tolerance delta at tau = 0.7"] + [_f(x["delta"], 3) for x in sw],
                       [["share of tau kept by the best single release"] + [_f(x["u_star_over_tau"], 2) for x in sw]]))
     out.append("<p class='muted'>Feasible: u &ge; tau. Price: smallest, over feasible releases, of the largest excess over "
-               "the per-target minimum (0 iff one release wins every target). Natural targets, paper attacker, clipped "
-               "estimates. The tolerance sweep uses all targets. Levels with no feasible release are omitted.</p>")
+               "the per-target minimum (0 iff one release wins every target). All targets (natural and witnesses), as in "
+               "Table 2; paper attacker, clipped estimates. The tolerance sweep uses all targets too. Levels with no "
+               "feasible release are omitted.</p>")
 
     st = res.stability()
     out.append("<h2>Does the ordering depend on the attacker?</h2>")

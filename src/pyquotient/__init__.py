@@ -10,7 +10,7 @@
 * ``analysis``: the analyses of Section 5 and Appendix I;
 * ``Audit``: runs the attackers on a set of releases and gathers the analyses.
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from . import analysis, attackers, certificates, discrete, info, price, releases, witnesses  # noqa: E402
 from .audit import Audit, AuditResult  # noqa: E402

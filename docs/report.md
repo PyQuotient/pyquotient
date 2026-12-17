@@ -21,7 +21,9 @@ attribute is fully recovered.
 
 For each target, is the posterior's leakage at most the embedding's? The report gives the share
 of targets with no tolerance and within 0.01, the largest excess and the mean leakage, for the
-paper's attacker and for the strongest one (Table 4).
+paper's attacker and for the strongest one (Table 4). Here the mean leakage is taken over all
+targets, witnesses included, as in Table 2 of the paper; the releases table above averages over
+the natural targets only, so the two means differ when the witnesses leak.
 
 !!! note "An excess here is an attacker error"
     When the posterior is computed from the embedding, its true leakage cannot exceed the
@@ -31,7 +33,8 @@ paper's attacker and for the strongest one (Table 4).
 
 ## Below sufficiency
 
-For each utility level $\tau$, among the releases with $u \ge \tau$:
+For each utility level $\tau$, among the releases with $u \ge \tau$, over all targets (natural
+and witnesses, as in Table 2 of the paper):
 
 * **price** — the smallest, over releases, of the largest excess over the per-target minimum.
   It is 0 only if one release is the least leaking on every target.

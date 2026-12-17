@@ -47,7 +47,9 @@ class AuditResult:
         s = self.settings
         return A.headline(self.pool(config, clip), s["embedding"], s["posterior"], s.get("finest_code"))
 
-    def price_curve(self, config="paper", clip=True, natural_only=True) -> list:
+    def price_curve(self, config="paper", clip=True, natural_only=False) -> list:
+        """Below-sufficiency statistics per tau. All targets (natural and witnesses), as in the
+        'at tau = 0.7' columns of Table 2; ``natural_only=True`` restricts to the natural targets."""
         P = self.pool(config, clip)
         return A.price_curve(P, A.natural_targets(P) if natural_only else None)
 
