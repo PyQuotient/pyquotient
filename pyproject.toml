@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyquotient"
+version = "0.1.0"
+description = "The methods of the paper Universal Privacy Is All-or-Nothing: exact comparisons of releases, the price of universality, certified hard codes, and the paper's attackers and analyses."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Lamine Diop" }, { name = "Charles A. Kamhoua" }]
+keywords = ["privacy", "representation learning", "information theory", "Blackwell", "leakage", "audit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+]
+dependencies = ["numpy>=1.21", "scipy>=1.7", "scikit-learn>=1.0", "torch>=1.12"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "matplotlib>=3.7", "plotly>=5"]
+viz = ["matplotlib>=3.7", "plotly>=5"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9,<10", "mkdocstrings[python]>=0.24"]
+
+[project.urls]
+Documentation = "https://pyquotient.github.io/pyquotient/"
+Source = "https://github.com/PyQuotient/pyquotient"
+Changelog = "https://github.com/PyQuotient/pyquotient/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pyquotient = "pyquotient.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# numpy 2 + Apple Accelerate emits spurious matmul warnings inside scikit-learn
+filterwarnings = ["ignore:.*encountered in matmul:RuntimeWarning"]

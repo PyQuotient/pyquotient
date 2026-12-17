@@ -1,0 +1,65 @@
+site_name: pyquotient
+site_description: Audit what a released representation reveals, with the methods of "Universal Privacy Is All-or-Nothing".
+site_url: https://pyquotient.github.io/pyquotient/
+repo_url: https://github.com/PyQuotient/pyquotient
+repo_name: PyQuotient/pyquotient
+copyright: MIT License
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      primary: indigo
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: install.md
+      - Quickstart: quickstart.md
+  - Understand:
+      - The idea in five minutes: concepts.md
+      - Reading the report: report.md
+  - Use:
+      - Audit your own model: guide.md
+      - Exact tools (no attacker): theory.md
+      - Figures and exports: figures.md
+      - Command line: cli.md
+  - Reference:
+      - API: api.md
+      - Where each function comes from: methods.md
+      - Fidelity to the paper: reproducibility.md
+      - Citation: citation.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex: {generic: true}
+  - tables
+  - attr_list
+  - md_in_html
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: false
+            members_order: source
+            show_root_heading: true
+            heading_level: 3
